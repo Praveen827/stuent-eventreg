@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIT - Student Registration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('clg.png') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    input[readonly] {
+      background: #f0f0f0;
+      cursor: not-allowed;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: #0b63d6;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #094ba3;
+    }
+
+    .thankyou {
+      display: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Registration</h2>
+    <form id="regForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="dept">Department</label>
+      <select id="dept" required>
+        <option value="">Select Department</option>
+        <option value="CSE">Computer Science Engineering (CSE)</option>
+        <option value="IT">Information Technology (IT)</option>
+        <option value="ECE">Electronics & Communication (ECE)</option>
+        <option value="EEE">Electrical & Electronics (EEE)</option>
+        <option value="MECH">Mechanical Engineering</option>
+        <option value="CIVIL">Civil Engineering</option>
+        <option value="BME">Biomedical Engineering</option>
+        <option value="AIDS">Artificial Intelligence & Data Science</option>
+        <option value="MBA">MBA</option>
+        <option value="MCA">MCA</option>
+      </select>
+
+      <label for="event">Event</label>
+      <select id="event" required>
+        <option value="">Select Event</option>
+      </select>
+
+      <label for="schedule">Event Date & Time</label>
+      <input type="text" id="schedule" readonly placeholder="Select an event to see date & time">
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="thankyou" id="thankyou">
+      🎉 Thank you for registering!  
+      <br> Your seat is confirmed for the event.  
+      <br> Shine bright at KIT! 🌟
+    </div>
+  </div>
+
+  <script>
+    // Department-wise events
+    const deptEvents = {
+      "CSE": ["Hackathon", "AI Workshop", "Coding Contest"],
+      "IT": ["Web Development Workshop", "App Innovation Challenge", "Cloud Computing Seminar"],
+      "ECE": ["Robotics Challenge", "IoT Seminar", "Circuit Debugging"],
+      "EEE": ["Power Systems Quiz", "Smart Grid Workshop", "Electro Expo"],
+      "MECH": ["AutoCAD Workshop", "Robo Race", "3D Printing Demo"],
+      "CIVIL": ["Bridge Design Contest", "Survey Camp", "Model Exhibition"],
+      "BME": ["Medical Robotics", "Health Tech Paper Presentation", "Bio Instrumentation Demo"],
+      "AIDS": ["Machine Learning Contest", "Data Science Bootcamp", "AI Quiz"],
+      "MBA": ["Business Plan Contest", "Marketing Quiz", "Entrepreneurship Workshop"],
+      "MCA": ["App Development Hackathon", "Database Challenge", "Cyber Security Workshop"]
+    };
+
+    // Event schedules (example: fixed date & time for each event)
+    const eventSchedules = {
+      "Hackathon": "20-05-2025, 09:00 AM - 09:30 AM",
+      "AI Workshop": "20-05-2025, 10:00 AM - 11:00 AM",
+      "Coding Contest": "20-05-2025, 11:30 AM - 12:30 PM",
+      "Web Development Workshop": "20-05-2025, 09:00 AM - 09:30 AM",
+      "App Innovation Challenge": "20-05-2025, 10:00 AM - 11:00 AM",
+      "Cloud Computing Seminar": "20-05-2025, 11:30 AM - 12:30 PM",
+      "Robotics Challenge": "20-05-2025, 01:30 PM - 02:00 PM",
+      "IoT Seminar": "20-05-2025, 02:00 PM - 03:00 PM",
+      "Circuit Debugging": "20-05-2025, 03:30 PM - 04:00 PM",
+      "Power Systems Quiz": "20-05-2025, 09:00 AM - 09:30 AM",
+      "Smart Grid Workshop": "20-05-2025, 10:00 AM - 11:00 AM",
+      "Electro Expo": "20-05-2025, 11:30 AM - 12:30 PM",
+      "AutoCAD Workshop": "20-05-2025, 01:30 PM - 02:00 PM",
+      "Robo Race": "20-05-2025, 02:00 PM - 03:00 PM",
+      "3D Printing Demo": "20-05-2025, 03:30 PM - 04:00 PM",
+      "Bridge Design Contest": "20-05-2025, 09:00 AM - 09:30 AM",
+      "Survey Camp": "20-05-2025, 10:00 AM - 11:00 AM",
+      "Model Exhibition": "20-05-2025, 11:30 AM - 12:30 PM",
+      "Medical Robotics": "20-05-2025, 01:30 PM - 02:00 PM",
+      "Health Tech Paper Presentation": "20-05-2025, 02:00 PM - 03:00 PM",
+      "Bio Instrumentation Demo": "20-05-2025, 03:30 PM - 04:00 PM",
+      "Machine Learning Contest": "20-05-2025, 09:00 AM - 09:30 AM",
+      "Data Science Bootcamp": "20-05-2025, 10:00 AM - 11:00 AM",
+      "AI Quiz": "20-05-2025, 11:30 AM - 12:30 PM",
+      "Business Plan Contest": "20-05-2025, 01:30 PM - 02:00 PM",
+      "Marketing Quiz": "20-05-2025, 02:00 PM - 03:00 PM",
+      "Entrepreneurship Workshop": "20-05-2025, 03:30 PM - 04:00 PM",
+      "App Development Hackathon": "20-05-2025, 09:00 AM - 09:30 AM",
+      "Database Challenge": "20-05-2025, 10:00 AM - 11:00 AM",
+      "Cyber Security Workshop": "20-05-2025, 11:30 AM - 12:30 PM"
+    };
+
+    const deptSelect = document.getElementById("dept");
+    const eventSelect = document.getElementById("event");
+    const scheduleInput = document.getElementById("schedule");
+
+    // Populate events based on department
+    deptSelect.addEventListener("change", function() {
+      eventSelect.innerHTML = '<option value="">Select Event</option>';
+      scheduleInput.value = "";
+      const events = deptEvents[this.value] || [];
+      events.forEach(ev => {
+        const option = document.createElement("option");
+        option.value = ev;
+        option.textContent = ev;
+        eventSelect.appendChild(option);
+      });
+    });
+
+    // Auto-fill schedule when event is chosen
+    eventSelect.addEventListener("change", function() {
+      const selectedEvent = this.value;
+      scheduleInput.value = eventSchedules[selectedEvent] || "";
+    });
+
+    // Show Thank You message after submit
+    document.getElementById("regForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("regForm").style.display = "none";
+      document.getElementById("thankyou").style.display = "block";
+    });
+  </script>
+</body>
+</html>
